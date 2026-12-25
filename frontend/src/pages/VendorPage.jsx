@@ -7,6 +7,8 @@ import {
   CheckCircle2,
   UtensilsCrossed,
   Plus,
+  Users,
+  Pencil,
 } from 'lucide-react'
 import { api } from '../api/client.js'
 import { statusLabels } from '../utils/format.js'
@@ -15,8 +17,14 @@ import Modal from '../components/common/Modal.jsx'
 import Empty from '../components/common/Empty.jsx'
 import VendorOrderCard from '../components/vendor/VendorOrderCard.jsx'
 import VendorMenuItem from '../components/vendor/VendorMenuItem.jsx'
+import AdminUsers from '../components/admin/AdminUsers.jsx'
 
-export default function VendorPage({ menu, reloadMenu, notify }) {
+export default function VendorPage({
+  menu,
+  reloadMenu,
+  notify,
+  isAdmin = false,
+}) {
   const [orders, setOrders] = useState([]),
     [tab, setTab] = useState('queue'),
     [filter, setFilter] = useState('active'),
@@ -24,6 +32,7 @@ export default function VendorPage({ menu, reloadMenu, notify }) {
     [pickup, setPickup] = useState(null),
     [code, setCode] = useState(''),
     [newItem, setNewItem] = useState(false),
+    [editItem, setEditItem] = useState(null),
     [busy, setBusy] = useState(false)
   async function load() {
     try {
@@ -74,8 +83,8 @@ export default function VendorPage({ menu, reloadMenu, notify }) {
     setError('')
     const data = Object.fromEntries(new FormData(e.target))
     try {
-      await api('/vendor/menu', {
-        method: 'POST',
+      await api('/vendor/menu' + (editItem ? '/' + editItem.id : ''), {
+        method: editItem ? 'PUT' : 'POST',
         body: {
           ...data,
           price: Number(data.price),
@@ -83,8 +92,9 @@ export default function VendorPage({ menu, reloadMenu, notify }) {
         },
       })
       setNewItem(false)
+      setEditItem(null)
       await reloadMenu()
-      notify('Menu item added.')
+      notify(editItem ? 'Menu item updated.' : 'Menu item added.')
     } catch (e) {
       setError(e.message)
     } finally {
@@ -108,10 +118,14 @@ export default function VendorPage({ menu, reloadMenu, notify }) {
     <main className="vendor-main">
       <div className="section-heading">
         <div>
-          <div className="eyebrow">CANTEEN WORKSPACE</div>
-          <h1>Good service starts here.</h1>
+          <div className="eyebrow">
+            {isAdmin ? 'ADMIN WORKSPACE' : 'CANTEEN WORKSPACE'}
+          </div>
+          <h1>{isAdmin ? 'Admin dashboard' : 'Good service starts here.'}</h1>
           <p>
-            Manage incoming orders, update the kitchen and hand over pickups.
+            {isAdmin
+              ? 'Manage students, staff, the full menu and all orders.'
+              : 'Manage incoming orders, update the kitchen and hand over pickups.'}
           </p>
         </div>
         <button className="secondary" onClick={load}>
@@ -149,6 +163,14 @@ export default function VendorPage({ menu, reloadMenu, notify }) {
         >
           <UtensilsCrossed size={18} /> Manage menu
         </button>
+        {isAdmin && (
+          <button
+            className={tab === 'users' ? 'active' : ''}
+            onClick={() => setTab('users')}
+          >
+            <Users size={18} /> Users & staff
+          </button>
+        )}
       </div>
       <ErrorBox message={error} />
       {tab === 'queue' ? (
@@ -189,6 +211,8 @@ export default function VendorPage({ menu, reloadMenu, notify }) {
             </div>
           )}
         </>
+      ) : tab === 'users' && isAdmin ? (
+        <AdminUsers notify={notify} />
       ) : (
         <>
           <div className="section-heading compact">
@@ -196,6 +220,7 @@ export default function VendorPage({ menu, reloadMenu, notify }) {
             <button
               className="primary"
               onClick={() => {
+                setEditItem(null)
                 setNewItem(true)
                 setError('')
               }}
@@ -205,7 +230,16 @@ export default function VendorPage({ menu, reloadMenu, notify }) {
           </div>
           <div className="vendor-menu">
             {menu.map((m) => (
-              <VendorMenuItem key={m.id} m={m} toggle={toggle} />
+              <VendorMenuItem
+                key={m.id}
+                m={m}
+                toggle={toggle}
+                onEdit={() => {
+                  setError('')
+                  setEditItem(m)
+                  setNewItem(true)
+                }}
+              />
             ))}
           </div>
         </>
@@ -243,17 +277,31 @@ export default function VendorPage({ menu, reloadMenu, notify }) {
         </Modal>
       )}
       {newItem && (
-        <Modal title="Add menu item" onClose={() => setNewItem(false)}>
-          <h2>Add menu item</h2>
+        <Modal
+          title={editItem ? 'Edit menu item' : 'Add menu item'}
+          onClose={() => {
+            setNewItem(false)
+            setEditItem(null)
+          }}
+        >
+          <h2>{editItem ? 'Edit menu item' : 'Add menu item'}</h2>
           <ErrorBox message={error} />
           <form onSubmit={addMenu}>
             <label>
               Name
-              <input name="name" required maxLength={60} />
+              <input
+                name="name"
+                defaultValue={editItem?.name || ''}
+                required
+                maxLength={60}
+              />
             </label>
             <label>
               Category
-              <select name="category">
+              <select
+                name="category"
+                defaultValue={editItem?.category || 'Meals'}
+              >
                 <option>Meals</option>
                 <option>Snacks</option>
                 <option>Drinks</option>
@@ -261,13 +309,18 @@ export default function VendorPage({ menu, reloadMenu, notify }) {
             </label>
             <label>
               Description
-              <input name="description" maxLength={160} />
+              <input
+                name="description"
+                defaultValue={editItem?.description || ''}
+                maxLength={160}
+              />
             </label>
             <div className="row">
               <label className="flex1">
                 Price (₹)
                 <input
                   name="price"
+                  defaultValue={editItem?.price || ''}
                   type="number"
                   min="1"
                   max="10000"
@@ -276,15 +329,28 @@ export default function VendorPage({ menu, reloadMenu, notify }) {
               </label>
               <label className="flex1">
                 Prep minutes
-                <input name="minutes" type="number" min="1" max="60" required />
+                <input
+                  name="minutes"
+                  defaultValue={editItem?.minutes || ''}
+                  type="number"
+                  min="1"
+                  max="60"
+                  required
+                />
               </label>
             </div>
             <label>
               Food emoji
-              <input name="emoji" placeholder="🍴" maxLength={8} />
+              <input
+                name="emoji"
+                defaultValue={editItem?.emoji || ''}
+                placeholder="🍴"
+                maxLength={8}
+              />
             </label>
             <button disabled={busy} className="primary full">
-              <Plus size={18} /> Add to menu
+              {editItem ? <Pencil size={18} /> : <Plus size={18} />}{' '}
+              {editItem ? 'Save changes' : 'Add to menu'}
             </button>
           </form>
         </Modal>

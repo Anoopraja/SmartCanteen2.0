@@ -15,6 +15,11 @@ export function createMenuModel(db) {
     setAvailable(id, available) {
       db.prepare('UPDATE menu SET available=? WHERE id=?').run(+available, id)
     },
+    update(id, { name, category, description, price, minutes, emoji }) {
+      db.prepare(
+        'UPDATE menu SET name=?,category=?,description=?,price=?,minutes=?,emoji=? WHERE id=?',
+      ).run(name, category, description, price, minutes, emoji, id)
+    },
     create({
       id,
       name,

@@ -48,7 +48,10 @@ export function createAuthController({ users, sessions }, config) {
         )
       }
       if (config.demoMode && !/\.(test|invalid)$/.test(email)) {
-        throw fail(400, 'This demo accepts synthetic .test or .invalid email addresses only.')
+        throw fail(
+          400,
+          'This demo accepts synthetic .test or .invalid email addresses only.',
+        )
       }
       if (users.findByEmail(email)) throw fail(409, 'Email already registered.')
       const user = users.create({
@@ -66,7 +69,7 @@ export function createAuthController({ users, sessions }, config) {
       if (typeof password !== 'string' || password.length > 128)
         throw fail(400, 'Enter email and password.')
       const user = users.findByEmail(email)
-      if (!user || !verifyPassword(password, user.password))
+      if (!user || !user.is_active || !verifyPassword(password, user.password))
         throw fail(401, 'Incorrect email or password.')
       startSession(req, res, user)
     },

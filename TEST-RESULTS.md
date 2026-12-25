@@ -12,3 +12,8 @@ Tested in Linux cloud environment on Node v24.24.0, npm 11.21.3. Your Mac has no
 - PASS: hosted demo mode rejects real email domains and accepts synthetic .test identities.
 - PASS: Vite build and actual Chromium student/vendor workflow after splitting React components and CSS; no page errors or mobile overflow.
 - PASS: build:netlify with a synthetic HTTPS origin created the ordered /api proxy and SPA rewrite. Actual Netlify/Render deployment and forwarding are not yet verified.
+
+## Three-role access and profiles
+- PASS: all four HTTP/migration tests, including role escalation rejection, student ownership, profile/password change, session invalidation, admin-only staff/account management, staff restriction, menu updates, and admin order fulfillment.
+- PASS: legacy two-role SQLite migration preserved user, order and session IDs and passed foreign key validation.
+- PASS: Chromium student, canteen staff and administrator sessions: profile update, original order workflow, admin user management, staff creation, menu editing, and mobile viewport checks.

@@ -1,6 +1,13 @@
 import { UtensilsCrossed, ShoppingBag, LogOut, UserRound } from 'lucide-react'
 import Brand from './Brand.jsx'
-export default function Navbar({ user, view, setView, logout, onSignIn }) {
+export default function Navbar({
+  user,
+  view,
+  setView,
+  logout,
+  onSignIn,
+  onProfile,
+}) {
   return (
     <header className="nav">
       <div className="nav-inner">
@@ -12,35 +19,45 @@ export default function Navbar({ user, view, setView, logout, onSignIn }) {
           <Brand />
         </button>
         <nav>
-          {user?.role !== 'vendor' && (
-            <>
-              <button
-                className={view === 'menu' ? 'active' : ''}
-                onClick={() => setView('menu')}
-              >
-                <UtensilsCrossed size={18} /> <span>Menu</span>
-              </button>
-              <button
-                className={view === 'orders' ? 'active' : ''}
-                onClick={() => setView('orders')}
-              >
-                <ShoppingBag size={18} /> <span>My orders</span>
-              </button>
-            </>
-          )}
+          {!user ||
+            (user.role === 'student' && (
+              <>
+                <button
+                  className={view === 'menu' ? 'active' : ''}
+                  onClick={() => setView('menu')}
+                >
+                  <UtensilsCrossed size={18} /> <span>Menu</span>
+                </button>
+                <button
+                  className={view === 'orders' ? 'active' : ''}
+                  onClick={() => setView('orders')}
+                >
+                  <ShoppingBag size={18} /> <span>My orders</span>
+                </button>
+              </>
+            ))}
         </nav>
         <div className="nav-account">
           {user ? (
             <>
-              <div className="account-info">
+              <button
+                type="button"
+                className="account-info profile-trigger"
+                aria-label="My profile"
+                onClick={onProfile}
+              >
                 <span className="avatar">{user.name[0].toUpperCase()}</span>
                 <span>
                   <b>{user.name}</b>
                   <small>
-                    {user.role === 'vendor' ? 'Canteen staff' : 'Student'}
+                    {user.role === 'admin'
+                      ? 'Administrator'
+                      : user.role === 'vendor'
+                        ? 'Canteen staff'
+                        : 'Student'}
                   </small>
                 </span>
-              </div>
+              </button>
               <button
                 className="icon-btn"
                 onClick={logout}

@@ -30,6 +30,15 @@ export function openDatabase(config) {
       role: 'vendor',
     })
   }
+  if (!models.users.findAdmin()) {
+    models.users.create({
+      id: randomUUID(),
+      name: 'SmartCanteen Admin',
+      email: config.adminEmail.trim().toLowerCase(),
+      passwordHash: hashPassword(config.adminPassword),
+      role: 'admin',
+    })
+  }
   if (!models.menu.count()) {
     for (const [
       name,

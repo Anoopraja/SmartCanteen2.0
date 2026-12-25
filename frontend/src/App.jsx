@@ -7,12 +7,14 @@ import ErrorBox from './components/common/ErrorBox.jsx'
 import AuthModal from './components/common/AuthModal.jsx'
 import StudentPage from './pages/StudentPage.jsx'
 import VendorPage from './pages/VendorPage.jsx'
+import ProfileModal from './components/common/ProfileModal.jsx'
 
 export default function App() {
   const [user, setUser] = useState(null),
     [menu, setMenu] = useState([]),
     [view, setView] = useState('menu'),
     [authOpen, setAuthOpen] = useState(false),
+    [profileOpen, setProfileOpen] = useState(false),
     [toast, setToast] = useState(''),
     [error, setError] = useState(''),
     [loading, setLoading] = useState(true)
@@ -44,6 +46,7 @@ export default function App() {
   async function logout() {
     try {
       await api('/auth/logout', { method: 'POST' })
+      setProfileOpen(false)
       setUser(null)
       setView('menu')
       setToast('Signed out.')
@@ -61,10 +64,12 @@ export default function App() {
       <Navbar
         {...{ user, view, setView, logout }}
         onSignIn={() => setAuthOpen(true)}
+        onProfile={() => setProfileOpen(true)}
       />
       {import.meta.env.VITE_DEMO_MODE === 'true' && (
         <div className="demo-banner" role="note">
-          Demo only · Use a fictional .test email and a unique test password. Orders and accounts may reset.
+          Demo only · Use a fictional .test email and a unique test password.
+          Orders and accounts may reset.
         </div>
       )}
       {error && (
@@ -80,8 +85,14 @@ export default function App() {
           <div className="spinner" />
           <p>Loading SmartCanteen…</p>
         </main>
-      ) : user?.role === 'vendor' ? (
-        <VendorPage menu={menu} reloadMenu={reloadMenu} notify={setToast} />
+      ) : ['vendor', 'admin'].includes(user?.role) ? (
+        <VendorPage
+          key={user.id}
+          menu={menu}
+          reloadMenu={reloadMenu}
+          notify={setToast}
+          isAdmin={user.role === 'admin'}
+        />
       ) : (
         <StudentPage
           user={user}
@@ -100,6 +111,14 @@ export default function App() {
       </footer>
       {authOpen && (
         <AuthModal onClose={() => setAuthOpen(false)} onAuth={authSuccess} />
+      )}
+      {profileOpen && user && (
+        <ProfileModal
+          user={user}
+          onClose={() => setProfileOpen(false)}
+          onSaved={setUser}
+          notify={setToast}
+        />
       )}
       {toast && (
         <div className="toast" role="status">

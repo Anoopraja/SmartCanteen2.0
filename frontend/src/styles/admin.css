@@ -1,0 +1,121 @@
+.profile-trigger {
+  background: none;
+  border-radius: 12px;
+  padding: 3px;
+  text-align: left;
+  color: inherit;
+}
+.profile-trigger:hover {
+  background: #eef3e7;
+}
+.profile-identity {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.profile-avatar {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 19px;
+  background: #edf4df;
+  color: #285238;
+  font-size: 1.8rem;
+  font-weight: 850;
+  flex-shrink: 0;
+}
+.profile-identity h2 {
+  margin: 0;
+}
+.profile-identity .muted {
+  margin: 3px 0 0;
+}
+.profile-trigger .avatar {
+  flex-shrink: 0;
+}
+.segmented button {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+}
+.admin-counts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+.admin-filters {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.admin-filters select {
+  width: auto;
+  margin: 0;
+}
+.admin-filters .search {
+  margin: 0;
+  min-width: 210px;
+  flex: 1;
+  max-width: 360px;
+}
+.admin-list {
+  display: grid;
+  gap: 10px;
+}
+.admin-user-row {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  padding: 15px 18px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.admin-user-info {
+  overflow-wrap: anywhere;
+}
+.admin-user-row select {
+  width: 150px;
+  margin: 0;
+}
+.admin-role {
+  background: #e4ebe3;
+  color: #285138;
+}
+.admin-user-row .secondary {
+  font-size: 0.8rem;
+}
+@media (max-width: 800px) {
+  .admin-counts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .vendor-tabs {
+    flex-wrap: wrap;
+  }
+  .vendor-tabs button {
+    padding: 10px 11px;
+    font-size: 0.8rem;
+  }
+  .admin-user-row {
+    flex-wrap: wrap;
+  }
+  .admin-user-row .admin-user-info {
+    flex-basis: 60%;
+  }
+  .admin-user-row select {
+    flex: 1;
+    width: auto;
+    min-width: 125px;
+  }
+  .admin-user-row .secondary {
+    margin-left: auto;
+  }
+  .profile-trigger {
+    padding: 0;
+  }
+}

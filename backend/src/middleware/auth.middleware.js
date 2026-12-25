@@ -11,5 +11,7 @@ export function createRequireUser(sessions) {
     next()
   }
 }
-export const requireRole = (role) => (req, res, next) =>
-  req.user.role === role ? next() : next(fail(403, 'Not allowed'))
+export const requireRole =
+  (...roles) =>
+  (req, res, next) =>
+    roles.includes(req.user.role) ? next() : next(fail(403, 'Not allowed'))
