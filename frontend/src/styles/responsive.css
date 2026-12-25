@@ -1,0 +1,237 @@
+@media (max-width: 1050px) {
+  .food-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hero-art {
+    transform: scale(0.9);
+  }
+  .vendor-orders {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 800px) {
+  .nav-inner {
+    padding: 12px 16px;
+    gap: 8px;
+  }
+  .nav nav {
+    gap: 2px;
+  }
+  .nav nav button {
+    padding: 9px 10px;
+    font-size: 0.8rem;
+  }
+  .account-info > span:last-child {
+    display: none;
+  }
+  .student-main,
+  .vendor-main {
+    padding: 20px 16px 75px;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 30px 26px;
+    min-height: 0;
+  }
+  .hero-art {
+    display: none;
+  }
+  .hero h1 {
+    font-size: 3.25rem;
+  }
+  .how {
+    padding: 14px 10px;
+    margin: 15px 0 25px;
+    gap: 7px;
+  }
+  .how > div {
+    gap: 6px;
+    align-items: flex-start;
+  }
+  .how > div > span {
+    font-size: 0.75rem;
+    padding: 5px 7px;
+  }
+  .how b {
+    font-size: 0.74rem;
+  }
+  .how small {
+    display: none;
+  }
+  .how-arrow {
+    width: 12px;
+  }
+  .menu-layout {
+    display: block;
+  }
+  .cart-panel {
+    display: none;
+  }
+  .food-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mobile-cart {
+    position: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    left: 16px;
+    right: 16px;
+    bottom: 18px;
+    background: #174936;
+    color: #fff;
+    padding: 14px 16px;
+    border-radius: 14px;
+    z-index: 15;
+    box-shadow: 0 8px 20px #123c3760;
+    font-weight: 800;
+    gap: 8px;
+  }
+  .mobile-cart span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: auto;
+  }
+  .metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .metric {
+    padding: 13px;
+    gap: 9px;
+  }
+  .metric-icon {
+    width: 40px;
+    height: 40px;
+  }
+  .metric strong {
+    font-size: 1.5rem;
+  }
+  .vendor-orders {
+    grid-template-columns: 1fr;
+  }
+  .vendor-menu-row {
+    flex-wrap: wrap;
+    padding: 11px;
+  }
+  .vendor-menu-row .secondary {
+    margin-left: auto;
+  }
+  .section-heading {
+    gap: 10px;
+  }
+  .section-heading h1 {
+    font-size: 2rem;
+  }
+  .section-heading .secondary {
+    font-size: 0.8rem;
+    padding: 9px 10px;
+  }
+  .toast {
+    bottom: 82px;
+  }
+  .search {
+    width: 100%;
+  }
+  .menu-filters {
+    gap: 8px;
+  }
+  .cart-list .quantity button {
+    width: 30px;
+    height: 30px;
+  }
+}
+@media (max-width: 440px) {
+  .brand {
+    font-size: 1.01rem;
+    gap: 6px;
+  }
+  .brand-icon {
+    width: 34px;
+    height: 34px;
+  }
+  .brand small {
+    display: none;
+  }
+  .nav nav button {
+    font-size: 0.73rem;
+    padding: 9px 7px;
+    gap: 4px;
+  }
+  .nav nav button svg {
+    width: 15px;
+  }
+  .nav-account .primary {
+    padding: 9px;
+    font-size: 0.75rem;
+  }
+  .nav-account .primary svg {
+    display: none;
+  }
+  .hero {
+    padding: 26px 20px;
+  }
+  .hero h1 {
+    font-size: 2.85rem;
+  }
+  .hero-features {
+    gap: 8px;
+    font-size: 0.73rem;
+  }
+  .hero-cta {
+    margin-top: 18px;
+  }
+  .food-grid {
+    gap: 10px;
+  }
+  .food-image {
+    height: 110px;
+  }
+  .food-body {
+    padding: 11px;
+  }
+  .food-body p {
+    height: 52px;
+  }
+  .food-body h3 {
+    font-size: 0.95rem;
+  }
+  .food-body strong {
+    font-size: 1rem;
+  }
+  .add {
+    padding: 6px 7px;
+  }
+  .food-image > span {
+    font-size: 63px;
+  }
+  .category button {
+    font-size: 0.75rem;
+  }
+  .modal {
+    padding: 23px;
+  }
+  .badge {
+    font-size: 0.65rem;
+    padding: 5px 7px;
+  }
+  .order-card {
+    padding: 15px;
+  }
+  .pickup b {
+    font-size: 1.45rem;
+  }
+  footer {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

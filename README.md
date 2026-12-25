@@ -47,11 +47,35 @@ React + Vite frontend  -->  Express /api  -->  SQLite (node:sqlite)
                             validation          persistent storage
 ```
 
-- `frontend/src/main.jsx`: student menu, cart, authentication, order tracker, vendor dashboard and menu controls.
-- `frontend/src/style.css`: responsive campus theme, no external assets required.
-- `backend/server.js`: API, SQL schema, authorization, data verification and seed menu.
-- `tests/api.test.js`: real HTTP integration test with disposable SQLite, no fake API.
-- `tests/browser.cjs`: optional browser flow smoke test against the built application (Playwright needed).
+### Source structure
+
+```
+SmartCanteen/
+├── backend/
+│   ├── server.js                 # Node entry point
+│   └── src/
+│       ├── app.js                # Express composition
+│       ├── config/               # runtime configuration
+│       ├── database/             # SQLite connection, schema and seed
+│       ├── models/               # SQL queries: user/session/menu/order
+│       ├── controllers/          # request validation and business rules
+│       ├── routes/               # auth, menu, orders, vendor
+│       ├── middleware/           # authentication, roles, request protection
+│       └── utils/                # hashing, cookies, common helpers
+├── frontend/src/
+│   ├── main.jsx                  # React entry
+│   ├── App.jsx                   # app shell and session state
+│   ├── api/client.js             # HTTP client
+│   ├── pages/                    # student and vendor screens
+│   ├── components/               # common, student and vendor UI
+│   ├── styles/                   # base, hero, menu, cart, order, etc.
+│   └── utils/                    # formatting and status labels
+├── scripts/build-netlify.js      # build and same-origin API rewrite
+├── render.yaml / netlify.toml    # hosting configuration
+└── tests/                        # actual HTTP + browser integration
+```
+
+Request flow: Route → middleware → controller → model → SQLite. Model files hold parameterized SQL; controllers own pricing, roles and order state transitions. The database schema, existing data format and API contract are unchanged.
 
 ### API overview
 
@@ -82,6 +106,15 @@ npm start
 For a local built preview open http://127.0.0.1:4000. Express serves the generated frontend from the same origin. Optional browser test (after build, install Playwright separately): `npm install --no-save playwright`, `npx playwright install chromium`, then `node tests/browser.cjs`. If an installed Chromium binary is available, set CHROMIUM_PATH.
 
 ## Deployment and next steps
+
+### Demo split deployment (Render + Netlify)
+
+1. Create a Render **free Web Service** from this repository, using the root directory, build command `npm ci --omit=dev`, start command `npm start`, health check `/api/health`. Set `NODE_VERSION=24`, `NODE_ENV=production`, `HOST=0.0.0.0`, `DEMO_MODE=true`, a vendor email and a unique strong `VENDOR_PASSWORD` in Render (never Git).
+2. Create the Netlify site, set its public origin as Render `ALLOWED_ORIGINS`, and set Netlify `BACKEND_URL` to the Render HTTPS origin. Use `npm run build:netlify` with publish directory `frontend/dist` (configured in netlify.toml).
+3. Netlify proxies `/api/*` before SPA fallback so the browser uses the front-end origin and HttpOnly cookies. Test actual cookie forwarding, login, reload, an order and logout before sharing. The demo banner warns of resets; backend demo registration rejects non-.test/.invalid email addresses.
+
+Render free services can lose local files on restarts and sleep. This is only a demo, not a persistent ordering service. For real orders, use a permanent database and complete the security/operations checks below. [Render free limitation](https://render.com/docs/free) · [Netlify rewrites](https://docs.netlify.com/manage/routing/redirects/rewrites-proxies/).
+
 
 This project is meant for learning/local canteen pilot with synthetic data. Before using it with real campus credentials or internet traffic, configure a unique staff password on a new dedicated database, HTTPS, the exact ALLOWED_ORIGINS, secure persistent storage/backups, review privacy policy, rate limits and session controls, staff account recovery, and test with the target hosting environment. NODE_ENV=production requires a configured non-demo staff password and enables Secure cookies; the browser must use HTTPS. Avoid exposing an unreviewed demo. SQLite requires a persistent disk; ephemeral or horizontally replicated hosts need a different storage strategy (e.g., PostgreSQL or MongoDB). SMS/push notifications, online payment, separate super-admin, item editing, stock quantities and reporting can be added next.
 

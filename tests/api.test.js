@@ -53,3 +53,13 @@ test('real HTTP: authentication, secure pricing, tenant isolation, vendor workfl
   finally{await new Promise(r=>server.close(r));next.db.close()}
  }finally{rmSync(dir,{recursive:true,force:true})}
 })
+
+test('hosted demo rejects real email domains and accepts test identities', async () => {
+ const runtime=makeApp({dbPath:':memory:',demoMode:true})
+ const server=await listen(runtime.app)
+ try{
+  const a=client('http://127.0.0.1:'+server.address().port+'/api')
+  assert.equal((await a('/auth/register','POST',{name:'Real Email',email:'someone@example.com',password:'DemoTestPassword!'})).status,400)
+  assert.equal((await a('/auth/register','POST',{name:'Synthetic',email:'student@college.test',password:'DemoTestPassword!'})).status,200)
+ }finally{await new Promise(r=>server.close(r));runtime.db.close()}
+})

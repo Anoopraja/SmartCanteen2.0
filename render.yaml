@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: smartcanteen2-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: DEMO_MODE
+        value: "true"
+      - key: VENDOR_EMAIL
+        value: vendor@smartcanteen.test
+      - key: VENDOR_PASSWORD
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false

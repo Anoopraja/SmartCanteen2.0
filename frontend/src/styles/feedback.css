@@ -1,0 +1,173 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: #0b241d99;
+  display: grid;
+  place-items: center;
+  z-index: 30;
+  padding: 18px;
+  backdrop-filter: blur(4px);
+}
+.modal {
+  width: min(465px, 100%);
+  max-height: calc(100dvh - 36px);
+  overflow: auto;
+  position: relative;
+  background: white;
+  border-radius: 22px;
+  padding: 30px;
+  box-shadow: 0 30px 75px #0c1f1955;
+}
+.modal h2 {
+  margin: 5px 35px 8px 0;
+}
+.close {
+  position: absolute;
+  right: 13px;
+  top: 13px;
+}
+.segmented {
+  display: flex;
+  padding: 4px;
+  background: #f0f4eb;
+  border-radius: 11px;
+  margin: 20px 0;
+}
+.segmented button {
+  flex: 1;
+  background: none;
+  padding: 9px;
+  border-radius: 8px;
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.segmented button.active {
+  background: white;
+  color: var(--green);
+  box-shadow: 0 2px 5px #243e2410;
+}
+label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #425b47;
+  margin: 13px 0;
+}
+input,
+select {
+  color: #263e2c;
+  border: 1px solid #dce4d6;
+  border-radius: 10px;
+  background: #fff;
+  padding: 11px 12px;
+  width: 100%;
+  margin-top: 6px;
+}
+input::placeholder {
+  color: #a0aa9f;
+}
+.search input {
+  margin: 0;
+}
+.modal .small {
+  margin-top: 15px;
+}
+.error {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 11px;
+  border-radius: 10px;
+  background: #fdebe5;
+  color: #a04732;
+  font-size: 0.85rem;
+  margin: 12px 0;
+}
+.error svg {
+  flex-shrink: 0;
+}
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 22px;
+  z-index: 40;
+  box-shadow: 0 12px 30px #223c2330;
+  background: #153f2c;
+  color: white;
+  border-radius: 12px;
+  padding: 13px 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 40px);
+  font-weight: 650;
+  font-size: 0.87rem;
+}
+.toast > svg {
+  color: #daef87;
+  flex-shrink: 0;
+}
+.toast .icon-btn {
+  color: white;
+  width: 30px;
+  height: 30px;
+}
+.toast .icon-btn:hover {
+  background: #315841;
+}
+.global-error {
+  max-width: 1280px;
+  padding: 0 28px;
+  margin: 10px auto;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.loading {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 15px;
+  min-height: 70vh;
+  color: var(--muted);
+}
+.spinner {
+  height: 30px;
+  width: 30px;
+  border: 3px solid #dce6d4;
+  border-top-color: var(--green);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  justify-self: center;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+footer {
+  border-top: 1px solid var(--line);
+  max-width: 1280px;
+  padding: 24px 28px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+footer .brand {
+  font-size: 1rem;
+}
+footer .brand-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+footer .brand-icon svg {
+  width: 18px;
+}
+
+.demo-banner { text-align: center; background: #fff0c5; color: #714b08; padding: 10px 16px; font-size: .85rem; font-weight: 650; }

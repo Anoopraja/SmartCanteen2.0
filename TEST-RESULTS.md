@@ -6,3 +6,9 @@ Tested in Linux cloud environment on Node v24.24.0, npm 11.21.3. Your Mac has no
 - PASS: Chromium browser smoke test with real built frontend and Express backend (no mocked API), separate mobile student and desktop staff sessions. Mobile viewport 390×844 had no horizontal overflow; registration, cart, placement, refresh, vendor acceptance, ready, pickup code, collection, menu availability and logout passed with no page errors.
 - The tests use test-only accounts and disposable DBs. No deployment, online payment or real campus users were tested.
 - PASS: ZIP integrity, fresh extraction, npm ci, npm test and npm run build. In the fresh copy, npm run dev started both services; Vite served the HTML and proxied /api/health, registration and cookie-authenticated /api/auth/me successfully.
+
+## MVC refactor and split-host configuration
+- PASS: existing HTTP integration suite against the reorganized controllers/models/routes, including original database persistence scenarios.
+- PASS: hosted demo mode rejects real email domains and accepts synthetic .test identities.
+- PASS: Vite build and actual Chromium student/vendor workflow after splitting React components and CSS; no page errors or mobile overflow.
+- PASS: build:netlify with a synthetic HTTPS origin created the ordered /api proxy and SPA rewrite. Actual Netlify/Render deployment and forwarding are not yet verified.
