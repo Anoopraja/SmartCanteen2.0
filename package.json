@@ -1,0 +1,7 @@
+{
+  "name":"smartcanteen","version":"1.0.0","private":true,"type":"module",
+  "engines":{"node":">=22.13.0"},
+  "scripts":{"dev":"concurrently -k -n api,web \"npm run dev:api\" \"npm run dev:web\"","dev:api":"node --watch backend/server.js","dev:web":"vite --config frontend/vite.config.js","build":"vite build --config frontend/vite.config.js","start":"node backend/server.js","test":"node --test tests/api.test.js"},
+  "dependencies":{"express":"^5.1.0","react":"^19.1.0","react-dom":"^19.1.0","lucide-react":"^0.468.0"},
+  "devDependencies":{"vite":"^6.4.6","@vitejs/plugin-react":"^4.7.0","concurrently":"^9.2.1"}
+}

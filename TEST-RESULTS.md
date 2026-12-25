@@ -1,0 +1,8 @@
+# Verification
+Tested in Linux cloud environment on Node v24.24.0, npm 11.21.3. Your Mac has not been tested directly.
+
+- PASS: npm install and Vite production build (255.86 kB JavaScript / 78.15 kB gzip; 18.56 kB CSS / 5.06 kB gzip).
+- PASS: real HTTP + disposable SQLite integration test, including public menu, registration, session cookie, role restrictions, cross-user order isolation, server-side price calculation, invalid inputs, origin rejection, valid/invalid transitions, availability, pickup code validation, cancellation, logout and persistence after reopening the database.
+- PASS: Chromium browser smoke test with real built frontend and Express backend (no mocked API), separate mobile student and desktop staff sessions. Mobile viewport 390×844 had no horizontal overflow; registration, cart, placement, refresh, vendor acceptance, ready, pickup code, collection, menu availability and logout passed with no page errors.
+- The tests use test-only accounts and disposable DBs. No deployment, online payment or real campus users were tested.
+- PASS: ZIP integrity, fresh extraction, npm ci, npm test and npm run build. In the fresh copy, npm run dev started both services; Vite served the HTML and proxied /api/health, registration and cookie-authenticated /api/auth/me successfully.
